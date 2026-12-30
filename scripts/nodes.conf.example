@@ -1,0 +1,20 @@
+# Copy to scripts/nodes.conf and edit for your 1x, 2x, 4x, or 8x DGX Spark setup.
+SSH_USER="ubuntu"
+MODELS_HOST_DIR="/home/ubuntu/models"
+CACHE_HOST_DIR="/home/ubuntu/spark-qwen4/cache"
+
+# Dual-rail ConnectX-7 200GbE RoCEv2 HCAs & primary IP socket interface
+ROCE_HCA="rocep1s0f1,roceP2p1s0f1"
+NCCL_IFNAME="enp1s0f1np1"
+
+# Ordered rank:label:roce_ip entries (launch_qwen4.sh uses the first REPLICAS*DP*TP entries)
+ALL_NODES=(
+  "0:spark-0:192.168.100.10"
+  "1:spark-1:192.168.100.11"
+  "2:spark-2:192.168.100.12"
+  "3:spark-3:192.168.100.13"
+  "4:spark-4:192.168.100.14"
+  "5:spark-5:192.168.100.15"
+  "6:spark-6:192.168.100.16"
+  "7:spark-7:192.168.100.17"
+)

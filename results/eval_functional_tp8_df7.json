@@ -1,0 +1,113 @@
+{
+  "url": "http://127.0.0.1:8000/v1/chat/completions",
+  "model": "qwen4-35b-a3b-nvfp4",
+  "timestamp": "2026-12-30T21:04:59Z",
+  "functional_17": {
+    "passed": 17,
+    "total": 17,
+    "checks": [
+      {
+        "name": "basic_factual",
+        "passed": true,
+        "elapsed_s": 0.146,
+        "detail": ""
+      },
+      {
+        "name": "streaming_sse",
+        "passed": true,
+        "elapsed_s": 0.196,
+        "detail": ""
+      },
+      {
+        "name": "reasoning_low",
+        "passed": true,
+        "elapsed_s": 0.238,
+        "detail": ""
+      },
+      {
+        "name": "reasoning_high",
+        "passed": true,
+        "elapsed_s": 0.81,
+        "detail": ""
+      },
+      {
+        "name": "max_tokens_cap",
+        "passed": true,
+        "elapsed_s": 0.096,
+        "detail": ""
+      },
+      {
+        "name": "stop_sequence",
+        "passed": true,
+        "elapsed_s": 0.127,
+        "detail": ""
+      },
+      {
+        "name": "json_object_mode",
+        "passed": true,
+        "elapsed_s": 0.186,
+        "detail": ""
+      },
+      {
+        "name": "json_schema_mode",
+        "passed": true,
+        "elapsed_s": 2.467,
+        "detail": ""
+      },
+      {
+        "name": "tool_call_auto",
+        "passed": true,
+        "elapsed_s": 0.319,
+        "detail": ""
+      },
+      {
+        "name": "tool_call_forced",
+        "passed": true,
+        "elapsed_s": 0.212,
+        "detail": ""
+      },
+      {
+        "name": "tool_call_none",
+        "passed": true,
+        "elapsed_s": 0.163,
+        "detail": ""
+      },
+      {
+        "name": "tool_call_multi_turn",
+        "passed": true,
+        "elapsed_s": 0.246,
+        "detail": ""
+      },
+      {
+        "name": "tool_call_parallel",
+        "passed": true,
+        "elapsed_s": 0.494,
+        "detail": ""
+      },
+      {
+        "name": "code_lru_5of5",
+        "passed": true,
+        "elapsed_s": 6.329,
+        "detail": ""
+      },
+      {
+        "name": "code_merge_intervals",
+        "passed": true,
+        "elapsed_s": 1.097,
+        "detail": ""
+      },
+      {
+        "name": "multi_step_math",
+        "passed": true,
+        "elapsed_s": 0.667,
+        "detail": ""
+      },
+      {
+        "name": "long_ctx_needle",
+        "passed": true,
+        "elapsed_s": 0.194,
+        "detail": ""
+      }
+    ]
+  }
+}

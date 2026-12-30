@@ -1,0 +1,18 @@
+[
+  {
+    "image": "receipt.png",
+    "ttft_s": 0.412,
+    "decode_tok_s": 300.44,
+    "prompt_tokens": 580,
+    "completion_tokens": 384,
+    "response_preview": "This image is a **digital invoice** from **NORTHSIDE HARDWARE CO.**, dated **November 30, 2026**, with invoice number **#INV-48213**.\n\n---\n\n### Key Objects and Text:\n\n#### Header:\n- **Company Name**: NORTHSIDE HARDWARE CO. (in bold, large font)\n- **Invoice Number**: #INV-48213\n- **Date**: 2026-11-30\n\n#### Table of Items:\nThe table has three columns"
+  },
+  {
+    "image": "shapes.png",
+    "ttft_s": 0.351,
+    "decode_tok_s": 194.92,
+    "prompt_tokens": 580,
+    "completion_tokens": 384,
+    "response_preview": "This image is a simple, abstract composition of geometric shapes on a plain off-white background. There are no texts, numbers, or complex scenes \u2014 only colored shapes scattered across the canvas.\n\nHere\u2019s a detailed breakdown of every visible object:\n\n**Red Circles (7 total):**\n- One in the top-left corner.\n- One near the center-left, slightly below"
+  }
+]

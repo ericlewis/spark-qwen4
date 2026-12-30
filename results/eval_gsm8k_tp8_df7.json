@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:8000/v1/chat/completions",
+  "model": "qwen4-35b-a3b-nvfp4",
+  "timestamp": "2026-12-30T20:55:04Z",
+  "gsm8k_50": {
+    "correct": 49,
+    "total": 50,
+    "elapsed_s": 8.69,
+    "completion_tokens": 6896,
+    "misses": [
+      {
+        "idx": 12,
+        "gold": "13",
+        "pred": "12",
+        "tail": "n per year: $10.50 \u2212 $3.00 = **$7.50**\n\n**Covering the planting cost:**\n\n- Initial cost: $90\n- Years needed: $90 \u00f7 $7.50 = **12**\n\nCheck: after 12 years, revenue = 12 \u00d7 $10.50 = $126; costs = $90 + 12 \u00d7 $3 = $126. So the tree has paid for itself in 12 years, and from then on he earns money.\n\n#### 12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "label": "TP8_DFlash2_k7_RoCEnante_EngramRAM",
+ "ttft_short_s": {
+  "median": 0.047,
+  "runs": [
+   0.05,
+   0.047,
+   0.047
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 118.38,
+  "runs": [
+   122.22,
+   116.5,
+   116.43
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 7.427005990990438,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 275.75041712426116,
+  "per_stream_decode_tok_s": [
+   71.6,
+   69.8,
+   72.2,
+   70.8
+  ],
+  "ttfts_s": [
+   0.101,
+   0.1,
+   0.1,
+   0.1
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9026,
+  "ttft_s": 1.552,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 1.209
+  },
+  {
+   "prompt_tokens": 9026,
+   "ttft_s": 1.188
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "c16": {
+    "concurrency": 16,
+    "aggregate_tok_s": 1155.87,
+    "total_completion_tokens": 8192,
+    "wall_s": 7.087,
+    "median_ttft_s": 0.104,
+    "errors": 0
+  },
+  "c32": {
+    "concurrency": 32,
+    "aggregate_tok_s": 1985.2,
+    "total_completion_tokens": 16384,
+    "wall_s": 8.253,
+    "median_ttft_s": 0.172,
+    "errors": 0
+  },
+  "c64": {
+    "concurrency": 64,
+    "aggregate_tok_s": 2715.75,
+    "total_completion_tokens": 32768,
+    "wall_s": 12.066,
+    "median_ttft_s": 0.235,
+    "errors": 0
+  }
+}

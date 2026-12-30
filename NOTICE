@@ -1,0 +1,19 @@
+spark-qwen4 — High-Speed Qwen 4 35B-A3B NVFP4 + DFlash-2 Recipe for NVIDIA DGX Spark (GB10, SM 12.1)
+Copyright 2026 Eric Lewis. Licensed under the Apache License, Version 2.0.
+
+This repository contains Docker build scripts, runtime patches, launch automation, and benchmark
+results. No model weights or proprietary binaries are redistributed.
+
+Acknowledgments & Upstream Credits:
+- Qwen Team (Alibaba Cloud) for Qwen 4 35B-A3B (Apache-2.0).
+- vLLM Project (https://github.com/vllm-project/vllm, Apache-2.0) for Qwen 4 MoE, QSA sparse
+  indexed attention, Gated DeltaNet, PLE/Engram sharding, and DFlash-2 speculative decoding.
+- RadixArk (https://huggingface.co/RadixArk) for RadixArk/Qwen4-35B-A3B-NVFP4 (ModelOpt NVFP4
+  derivative of Qwen 4 35B-A3B, Apache-2.0) and RadixArk/Qwen4-35B-A3B-Dflash2 (linked, not redistributed).
+- DFlash (Jian Chen, Yesheng Liang, Zhijian Liu, https://github.com/z-lab/dflash) and DFlash-2
+  (Inco AI, https://inco.ai/blog/dflash2/).
+- FlashInfer (https://github.com/flashinfer-ai/flashinfer, Apache-2.0) for SM 12.1 NVFP4 expert
+  kernels and experimental b12x RoCEnante RDMA primitives.
+- Tony (@tonyd2wild, https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark, MIT) and keys
+  (@u1tra_instinct, https://github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark, Apache-2.0)
+  for the frozen 16-prompt evaluation suite and community DGX Spark baseline measurements.

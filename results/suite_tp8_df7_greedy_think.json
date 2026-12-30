@@ -1,0 +1,136 @@
+{
+ "label": "tp8_df7",
+ "mode": "greedy",
+ "effort": "high",
+ "runs": 1,
+ "max_tokens": 3072,
+ "rf": false,
+ "utc": "2026-12-30T20:53:33+00:00",
+ "prompts": {
+  "code_py": {
+   "type": "CODE",
+   "runs": [
+    {
+     "ttft_s": 0.0933,
+     "prompt_tokens": 170,
+     "completion_tokens": 671,
+     "finish": "stop",
+     "decode_tok_s": 320.5,
+     "e2e_s": 2.184,
+     "content": "```python\ndef merge_intervals(intervals):\n    \"\"\"Return a new list of merged, non-overlapping intervals sorted by start.\n\n    Intervals that merely touch (e.g. [1, 3] and [3, 5]) are merged.\n    The input list is never modified.\n    \"\"\"\n    if not intervals:\n        return []\n\n    ordered = sorted(intervals, key=lambda iv: (iv[0], iv[1]))\n\n    merged = [[ordered[0][0], ordered[0][1]]]\n    for start, end in ordered[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            if end > last[1]:\n                last[1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n\n\ndef test_empty_input():\n    assert merge_intervals([]) == []\n\n\ndef test_single_interval():\n    assert merge_intervals([[4, 7]]) == [[4, 7]]\n\n\ndef test_unsorted_input():\n    assert merge_intervals([[5, 8], [1, 3], [3, 4], [10, 12]]) == [\n        [1, 4],\n        [5, 8],\n        [10, 12],\n    ]\n\n\ndef test_nested_intervals():\n    assert merge_intervals([[1, 10], [2, 3], [4, 6]]) == [[1, 10]]\n\n\ndef test_touching_intervals():\n    assert merge_intervals([[1, 3], [3, 5]]) == [[1, 5]]\n    assert merge_intervals([[0, 1], [1, 2], [2, 3]]) == [[0, 3]]\n\n\ndef test_disjoint_and_overlapping_mixed():\n    assert merge_intervals([[8, 9], [1, 2], [2, 5], [9, 12], [20, 21]]) == [\n        [1, 5],\n        [8, 9],\n        [9, 12],\n        [20, 21],\n    ]\n\n\ndef test_identical_intervals():\n    assert merge_intervals([[2, 4], [2, 4], [2, 4]]) == [[2, 4]]\n\n\ndef test_input_not_modified():\n    original = [[5, 8], [1, 3], [3, 4]]\n    snapshot = [list(iv) for iv in original]\n    result = merge_intervals(original)\n    assert original == snapshot\n    assert result is not original\n    assert result[0] is not original[0]\n```",
+     "reasoning": "The user wants exactly one python code block containing the function and tests, nothing else.\n\nLet me write it.\n\nmerge_intervals: sort by start, merge with touching (end >= next start).\n\nTests: test_empty, test_single, test_unsorted, test_nested, test_touching, maybe more.\n\nNeed to ensure input not modified \u2014 test that too maybe.\n\nWrite code.",
+     "tool_calls": [],
+     "pass": false,
+     "why": "disjoint_and_overlapping_mixed\n    assert merge_intervals([[8, 9], [1, 2], [2, 5], [9, 12], [20, 21]]) == [\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+   ],
+   "ttft_s": 0.0933,
+   "decode_tok_s": 320.5,
+   "tokens_per_round": null,
+   "completion_tokens": 671,
+   "prompt_tokens": 170,
+   "pass": false
+  },
+  "math_shop": {
+   "type": "MATH",
+   "runs": [
+    {
+     "ttft_s": 0.0702,
+     "prompt_tokens": 142,
+     "completion_tokens": 557,
+     "finish": "stop",
+     "decode_tok_s": 440.64,
+     "e2e_s": 1.332,
+     "content": "## Step 1: Find the cost of the pencils\n\nPencils are sold 3 for $0.75, so each pencil costs:\n\n$$\\$0.75 \\div 3 = \\$0.25 \\text{ per pencil}$$\n\nMaria buys 18 pencils:\n\n$$18 \\times \\$0.25 = \\$4.50$$\n\n## Step 2: Find the cost of the notebooks before the coupon\n\n$$7 \\times \\$2.40 = \\$16.80$$\n\n## Step 3: Apply the 15% coupon (notebooks only)\n\nA 15% discount means she pays 85% of the notebook price:\n\n$$\\$16.80 \\times 0.85 = \\$14.28$$\n\n(Check: discount = $16.80 \u00d7 0.15 = $2.52, and $16.80 \u2212 $2.52 = $14.28 \u2713)\n\n## Step 4: Compute the subtotal\n\n$$\\$4.50 + \\$14.28 = \\$18.78$$\n\n## Step 5: Add 8% sales tax to the whole purchase\n\nTax amount:\n\n$$\\$18.78 \\times 0.08 = \\$1.5024$$\n\nTotal:\n\n$$\\$18.78 + \\$1.5024 = \\$20.2824$$\n\n## Step 6: Round to the nearest cent\n\n$$\\$20.2824 \\approx \\$20.28$$\n\nFINAL: 20.28",
+     "reasoning": "Pencils: 3 for $0.75 \u2192 $0.25 each. 18 pencils \u2192 18 \u00d7 0.25 = $4.50.\n\nNotebooks: 7 \u00d7 $2.40 = $16.80. Coupon 15% off: 16.80 \u00d7 0.85 = $14.28.\n\nSubtotal: 4.50 + 14.28 = $18.78.\n\nTax 8%: 18.78 \u00d7 1.08 = 20.2824 \u2192 $20.28.\n\nLet me compute: 18.78 \u00d7 0.08 = 1.5024. Total = 20.2824 \u2192 20.28.",
+     "tool_calls": [],
+     "pass": true,
+     "why": "FINAL: 20.28"
+    }
+   ],
+   "ttft_s": 0.0702,
+   "decode_tok_s": 440.64,
+   "tokens_per_round": null,
+   "completion_tokens": 557,
+   "prompt_tokens": 142,
+   "pass": true
+  },
+  "math_train": {
+   "type": "MATH",
+   "runs": [
+    {
+     "ttft_s": 0.079,
+     "prompt_tokens": 133,
+     "completion_tokens": 696,
+     "finish": "stop",
+     "decode_tok_s": 334.54,
+     "e2e_s": 2.157,
+     "content": "## Step 1: Set up the timeline\n\n- **Train A** departs at **9:15 AM** at 72 km/h\n- **Train B** departs **40 minutes later**, at **9:55 AM**, at 96 km/h\n\n## Step 2: Find Train A's head start (distance gap)\n\nIn the 40 minutes (= 40/60 = 2/3 hour) before Train B leaves, Train A travels:\n\n$$d_{\\text{head start}} = 72 \\text{ km/h} \\times \\tfrac{2}{3}\\text{ h} = 48 \\text{ km}$$\n\nSo at 9:55 AM, Train A is **48 km** ahead of the station, and Train B is at 0 km.\n\n## Step 3: Find the closing (relative) speed\n\nSince both trains move in the same direction:\n\n$$v_{\\text{rel}} = 96 - 72 = 24 \\text{ km/h}$$\n\nTrain B gains 24 km on Train A every hour.\n\n## Step 4: Time needed to close the gap\n\n$$t = \\frac{48 \\text{ km}}{24 \\text{ km/h}} = 2 \\text{ hours}$$\n\n## Step 5: Clock time of the catch-up\n\nTrain B starts at 9:55 AM and needs 2 hours:\n\n$$9\\!:\\!55 \\text{ AM} + 2\\text{ h} = \\mathbf{11\\!:\\!55 \\text{ AM}}$$\n\n## Step 6: Distance from the station\n\nUsing Train B: \n$$d = 96 \\text{ km/h} \\times 2 \\text{ h} = 192 \\text{ km}$$\n\n**Check with Train A:** Train A has traveled 2 h + 2/3 h = 8/3 h, so\n$$d = 72 \\times \\tfrac{8}{3} = 192 \\text{ km} \\quad \\checkmark$$\n\nBoth agree \u2014 the trains meet 192 km from the station at 11:55 AM.\n\nFINAL: 11:55 AM, 192 km",
+     "reasoning": "Train A leaves at 9:15 AM at 72 km/h. Train B leaves 40 minutes later at 9:55 AM at 96 km/h.\n\nHead start distance: 72 km/h \u00d7 (40/60) h = 48 km.\n\nRelative speed: 96 - 72 = 24 km/h. Time to catch up: 48/24 = 2 hours after 9:55 AM = 11:55 AM.\n\nDistance from station: 96 \u00d7 2 = 192 km. Check: Train A travels 72 \u00d7 (2 + 2/3) = 72 \u00d7 2.6667 = 192 km. Yes.\n\nSo 11:55 AM, 192 km.",
+     "tool_calls": [],
+     "pass": true,
+     "why": "FINAL: 11:55 AM, 192 km"
+    }
+   ],
+   "ttft_s": 0.079,
+   "decode_tok_s": 334.54,
+   "tokens_per_round": null,
+   "completion_tokens": 696,
+   "prompt_tokens": 133,
+   "pass": true
+  },
+  "json_order": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1077,
+     "prompt_tokens": 249,
+     "completion_tokens": 111,
+     "finish": "stop",
+     "decode_tok_s": 291.76,
+     "e2e_s": 0.485,
+     "content": "{\"name\": \"Dana Whitfield\", \"email\": \"dana.whitfield@larkspur.io\", \"company\": \"Larkspur Analytics\", \"order_id\": \"LA-55821\", \"quantity\": 14, \"total_usd\": 1189.50, \"expedited\": true}",
+     "reasoning": "The message doesn't include an email explicitly? It says \"You can reach me at dana.whitfield@larkspur.io\". Yes, email present.\n\nAll fields present.",
+     "tool_calls": [],
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.1077,
+   "decode_tok_s": 291.76,
+   "tokens_per_round": null,
+   "completion_tokens": 111,
+   "prompt_tokens": 249,
+   "pass": true
+  },
+  "tool_weather": {
+   "type": "TOOL",
+   "runs": [
+    {
+     "ttft_s": 0.0952,
+     "prompt_tokens": 216,
+     "completion_tokens": 51,
+     "finish": "tool_calls",
+     "decode_tok_s": null,
+     "e2e_s": 0.406,
+     "content": "",
+     "reasoning": "Simple: call get_weather with city Atlanta, unit f.",
+     "tool_calls": [
+      {
+       "name": "get_weather",
+       "arguments": "{\"city\": \"Atlanta\", \"unit\": \"f\"}"
+      }
+     ],
+     "pass": true,
+     "why": "get_weather({\"city\": \"Atlanta\", \"unit\": \"f\"}) finish=tool_calls"
+    }
+   ],
+   "ttft_s": 0.0952,
+   "decode_tok_s": null,
+   "tokens_per_round": null,
+   "completion_tokens": 51,
+   "prompt_tokens": 216,
+   "pass": true
+  }
+ }
+}

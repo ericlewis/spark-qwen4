@@ -1,0 +1,6 @@
+scripts/nodes.conf
+cache/
+__pycache__/
+*.pyc
+*.log
+results/*.txt

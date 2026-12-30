@@ -1,0 +1,52 @@
+{
+ "label": "TP1_1Spark_vLLM_DFlash2_k7_EngramDisk",
+ "ttft_short_s": {
+  "median": 0.113,
+  "runs": [
+   0.114,
+   0.11,
+   0.113
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 45.73,
+  "runs": [
+   45.54,
+   44.17,
+   47.48
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 18.75799266109243,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 109.18012588030986,
+  "per_stream_decode_tok_s": [
+   27.5,
+   28.1,
+   28.7,
+   29.1
+  ],
+  "ttfts_s": [
+   0.188,
+   0.188,
+   0.235,
+   0.233
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9025,
+  "ttft_s": 1.347,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 1.365
+  },
+  {
+   "prompt_tokens": 9026,
+   "ttft_s": 1.344
+  }
+ ]
+}
